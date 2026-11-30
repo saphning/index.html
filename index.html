@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miranda Sánchez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=DM+Sans:wght@400;500;700&family=Pinyon+Script&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk:#FBF4F2; --paper:#FFFCFA; --pink:#F4C6D6; --pink2:#E9A3BC; --mauve:#8C5F6C; --cocoa:#5B3F47; --taupe:#C8B2A4; --ink:#4A333A; --onmauve:#FFF6F3;
+  --serif:"Cormorant Garamond",Georgia,serif; --script:"Pinyon Script","Brush Script MT",cursive; --type:"Special Elite","Courier New",monospace; --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--desk:#261A1F;--paper:#352329;--pink:#6E3A4D;--mauve:#D9A6B5;--cocoa:#F2DCE2;--taupe:#8E7869;--ink:#F6E7EB;--onmauve:#352329;color-scheme:dark}
+}
+:root[data-theme="dark"]{--desk:#261A1F;--paper:#352329;--pink:#6E3A4D;--mauve:#D9A6B5;--cocoa:#F2DCE2;--taupe:#8E7869;--ink:#F6E7EB;--onmauve:#352329;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.7}
+main{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+a{color:inherit} a:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
+
+/* Hero: carpeta con el nombre bordado */
+.hero{position:relative;overflow:clip;padding:clamp(2rem,6vw,4rem) 0 3rem}
+.lanyard{position:absolute;top:-3rem;right:6%;width:3.2rem;height:120%;transform:rotate(7deg);background:radial-gradient(circle,var(--cocoa) 0 4px,transparent 4.5px) 0 0/22px 30px,var(--pink)}
+.folder{position:relative;max-width:46rem;margin-top:2.5rem}
+.folder::before{content:"";position:absolute;left:0;top:-1.6rem;width:42%;height:2rem;background:var(--taupe);border-radius:.8rem .8rem 0 0;filter:brightness(.93)}
+.front{background:var(--taupe);border-radius:0 1rem 1rem 1rem;padding:clamp(1.5rem,5vw,3rem) clamp(1rem,4vw,2.5rem) 3rem;box-shadow:0 .6rem 1.2rem rgba(91,63,71,.25);min-height:18rem;display:flex;flex-direction:column;justify-content:center}
+.stitch{font-family:var(--script);font-weight:400;line-height:1.05;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.8px var(--cocoa);
+  background:radial-gradient(circle,var(--taupe) 0 1.3px,transparent 1.7px) 0 0/6px 6px,var(--cocoa);-webkit-background-clip:text;background-clip:text;display:block;width:fit-content;padding:0 .1em}
+.hero h1{margin:0}
+.hero .nombre{font-size:clamp(2.75rem,12vw,6rem)}
+.hero .port{font-size:clamp(2.5rem,10vw,5.5rem);margin-left:clamp(1rem,8vw,5rem)}
+.chip{position:absolute;left:clamp(1rem,4vw,2.5rem);bottom:-1rem;background:var(--pink);color:var(--cocoa);border:4px solid var(--paper);border-radius:50%/60%;padding:.2rem 1.2rem;font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.4rem;transform:rotate(-4deg);box-shadow:0 .2rem .5rem rgba(91,63,71,.25)}
+.lead{max-width:34rem;margin:2.5rem 0 0;font-size:1.125rem}
+.nota{display:inline-block;margin-top:1.5rem;background:var(--paper);padding:.9rem 1.2rem;font-family:var(--type);color:var(--cocoa);transform:rotate(2deg);box-shadow:0 .3rem .8rem rgba(91,63,71,.2);position:relative}
+.nota::before,.card::before{content:"";position:absolute;top:-.7rem;left:50%;width:4.5rem;height:1.4rem;margin-left:-2.25rem;background:var(--pink);opacity:.8;transform:rotate(-3deg)}
+
+section{padding:clamp(2.5rem,6vw,4rem) 0}
+.num{font-family:var(--type);color:var(--mauve);font-size:.95rem;display:block;margin-bottom:.25rem}
+h2{font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(2.5rem,7vw,4rem);line-height:1.1;margin:0 0 1.75rem;color:var(--cocoa);display:inline-block;background:linear-gradient(transparent 58%,var(--pink) 58%);padding:0 .3em 0 .15em}
+
+/* Sobre mí */
+.dos{display:grid;grid-template-columns:3fr 2fr;gap:2.5rem;align-items:start}
+.dos p{margin:0 0 1rem;max-width:36rem}
+.stickers{display:flex;flex-wrap:wrap;gap:.9rem;justify-content:center;padding-top:1rem}
+.sticker{background:var(--pink2);color:#4A333A;border:5px solid #fff;border-radius:50%/65%;padding:.35rem 1.3rem;font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.5rem;line-height:1.2;box-shadow:0 .25rem .6rem rgba(91,63,71,.25)}
+.sticker:nth-child(1){transform:rotate(-5deg)}
+.sticker:nth-child(2){transform:rotate(3deg);background:var(--taupe)}
+.sticker:nth-child(3){transform:rotate(-2deg);background:var(--pink)}
+
+/* Educación: hoja de cuaderno */
+.hoja{background:var(--paper);max-width:40rem;padding:1.5rem 1.75rem;box-shadow:0 .4rem 1rem rgba(91,63,71,.15);background-image:repeating-linear-gradient(transparent 0 2.1rem,color-mix(in srgb,var(--pink2) 45%,transparent) 2.1rem 2.15rem);transform:rotate(-.8deg)}
+.hoja p{margin:0 0 .5rem}
+.hoja b{font-family:var(--serif);font-size:1.3rem;color:var(--cocoa)}
+
+/* Proyectos */
+.intro{max-width:36rem;margin:0 0 2rem}
+.grid{align-items:start;display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem 1.75rem}
+.card{position:relative;background:var(--paper);padding:.8rem .8rem 1.3rem;box-shadow:0 .4rem 1rem rgba(91,63,71,.18);text-decoration:none;display:block}
+.card:nth-child(1){transform:rotate(-1.5deg)}.card:nth-child(2){transform:rotate(1deg)}.card:nth-child(3){transform:rotate(-.5deg)}.card:nth-child(4){transform:rotate(1.2deg)}.card:nth-child(5){transform:rotate(-1deg)}
+.card:focus-visible{outline:3px solid var(--mauve);outline-offset:4px}
+.portada{aspect-ratio:1;position:relative;overflow:hidden;display:grid;place-items:center;margin-bottom:.9rem}
+.p1{background:var(--pink)}
+.p1 b{font-family:var(--serif);font-style:italic;font-weight:700;font-size:7rem;line-height:1;color:var(--mauve)}
+.card img{display:block;width:100%;height:auto;margin-bottom:.9rem}
+.card h3{font-family:var(--serif);font-size:1.5rem;line-height:1.15;margin:0;color:var(--cocoa)}
+.tipo{font-family:var(--type);font-size:.85rem;color:var(--mauve);margin:.3rem 0 .5rem}
+.card p{margin:0;font-size:.95rem}
+
+/* Herramientas */
+.tools{display:flex;flex-wrap:wrap;gap:1.5rem 1rem}
+.tool{display:grid;justify-items:center;gap:.4rem;width:6.5rem;text-align:center;font-size:.85rem;line-height:1.3}
+.tools span{width:4.5rem;height:4.5rem;border-radius:1rem;background:var(--mauve);color:var(--onmauve);display:grid;place-items:center;font-weight:700;font-size:1.25rem}
+
+/* Credencial */
+.cred{max-width:26rem;background:var(--paper);border-radius:.9rem;overflow:hidden;box-shadow:0 .5rem 1.2rem rgba(91,63,71,.22);transform:rotate(1.5deg)}
+.cred header{background:var(--pink);color:var(--cocoa);padding:.6rem 1.2rem;font-family:var(--type);font-size:1.1rem}
+.cred .cuerpo{display:grid;grid-template-columns:1fr 6rem;gap:1rem;padding:1.2rem}
+.cred dl{margin:0;font-family:var(--type);font-size:.9rem;line-height:1.9}
+.cred dt{color:var(--mauve);display:inline}.cred dd{display:inline;margin:0;color:var(--ink)}
+.cred dd::after{content:"";display:block}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto{overflow:hidden;border:2px solid var(--pink2);border-radius:.4rem;display:grid;place-items:center;text-align:center;font-family:var(--type);font-size:.8rem;color:var(--mauve);aspect-ratio:3/4}
+.mail{display:inline-block;margin-top:1.5rem;font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(1.5rem,5vw,2.4rem);color:var(--cocoa);text-decoration-color:var(--pink2);text-decoration-thickness:.12em;text-underline-offset:.2em}
+footer{padding:1rem 0 3rem;text-align:center;font-family:var(--type);font-size:.85rem;color:var(--mauve)}
+
+
+/* Interactividad */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--desk)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--desk);border-bottom:2px dotted var(--pink2)}
+.nav-in{max-width:68rem;margin:0 auto;padding:.6rem 1.25rem;display:flex;gap:.6rem;align-items:center;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.pill{font:700 .9rem/1.2 var(--sans);padding:.5rem 1rem;border-radius:999px;background:var(--paper);color:var(--cocoa);border:2px solid var(--pink2);text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s,background .2s}
+.pill:hover{background:var(--pink);transform:translateY(-2px) rotate(-2deg)}
+.pill:focus-visible,.btn:focus-visible,.zoom:focus-visible,.top:focus-visible,.lb-x:focus-visible{outline:3px solid var(--mauve);outline-offset:3px}
+.pill[aria-current="true"]{background:var(--mauve);color:var(--onmauve);border-color:var(--mauve)}
+.pill.tema{margin-left:auto;flex:none}
+.acciones{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:1.5rem}
+.btn{font:700 1rem/1.2 var(--sans);padding:.8rem 1.5rem;border-radius:999px;background:var(--mauve);color:var(--onmauve);border:2px solid var(--mauve);text-decoration:none;cursor:pointer;box-shadow:0 .3rem .7rem rgba(91,63,71,.25);transition:transform .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.btn.alt{background:var(--paper);color:var(--cocoa)}
+#estado{font-family:var(--type);font-size:.9rem;color:var(--mauve)}
+.card{transition:transform .25s}
+.card:hover{transform:rotate(0) translateY(-6px)}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;margin-bottom:.9rem}
+.zoom img{margin:0}
+.sticker{transition:transform .2s}.sticker:hover{transform:rotate(0) scale(1.08)}
+.tools span{transition:transform .2s,background .2s}.tool:hover span{transform:translateY(-4px) rotate(-6deg);background:var(--pink2);color:#4A333A}
+.top{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:3rem;height:3rem;border-radius:50%;background:var(--mauve);color:var(--onmauve);display:grid;place-items:center;font-size:1.4rem;font-weight:700;text-decoration:none;box-shadow:0 .3rem .8rem rgba(91,63,71,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.top.show{opacity:1;pointer-events:auto}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:min(92vw,44rem);max-height:92vh;overflow:visible;margin:auto}
+dialog::backdrop{background:rgba(38,26,31,.78)}
+.lb-box{position:relative;background:var(--paper);padding:.8rem .8rem 1rem;box-shadow:0 .8rem 2rem rgba(0,0,0,.4)}
+.lb-box img{display:block;max-width:100%;max-height:75vh;margin:0 auto}
+.lb-box p{margin:.7rem 0 0;text-align:center;font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.3rem;color:var(--cocoa)}
+.lb-x{position:absolute;top:-1rem;right:-1rem;width:2.5rem;height:2.5rem;border-radius:50%;border:2px solid var(--paper);background:var(--mauve);color:var(--onmauve);font-size:1rem;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+  .js .rv.in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:48rem){
+  .dos,.grid{grid-template-columns:1fr}
+  .lanyard{width:2rem;right:4%}
+  .card{max-width:24rem}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Secciones">
+  <div class="nav-in">
+    <a class="pill" href="#sobre-mi">Sobre mí</a>
+    <a class="pill" href="#educacion">Educación</a>
+    <a class="pill" href="#proyectos">Proyectos</a>
+    <a class="pill" href="#herramientas">Herramientas</a>
+    <a class="pill" href="#contacto">Contacto</a>
+    <button class="pill tema" type="button" id="tema">☾ Modo oscuro</button>
+  </div>
+</nav>
+<main>
+
+<header class="hero" id="top">
+  <div class="lanyard" aria-hidden="true"></div>
+  <div class="folder">
+    <div class="front">
+      
+      <h1 aria-label="Miranda’s Portfolio"><span class="stitch nombre">Miranda’s</span><span class="stitch port">Portfolio</span></h1>
+    </div>
+    <span class="chip">2026</span>
+  </div>
+  <p class="lead">Hola, soy Miranda. Tengo 21 años, estudio Diseño Gráfico en la Universidad de Palermo y estoy lista para mi primera experiencia laboral.</p>
+  <div class="nota">Abierta a pasantías y primeros trabajos</div>
+  <div class="acciones"><a class="btn" href="#proyectos">Ver proyectos</a><a class="btn alt" href="#contacto">Contactame</a></div>
+</header>
+
+<section id="sobre-mi">
+  <span class="num">(01)</span>
+  <div class="dos">
+    <div>
+      <h2>Sobre mí</h2>
+      <p>Llego con compromiso, dedicación y muchas ganas de aprender de cada proyecto.</p>
+      <p>Soy organizada y detallista, me gusta comunicar con claridad y no me asusto cuando hay que resolver algo con apuro. Trabajo bien en equipo: escucho, propongo y le pongo dedicación a cada entrega.</p>
+    </div>
+    <div class="stickers" aria-label="Habilidades">
+      <span class="sticker">organizada</span><span class="sticker">detallista</span><span class="sticker">trabajo en equipo</span>
+    </div>
+  </div>
+</section>
+
+<section id="educacion">
+  <span class="num">(02)</span>
+  <h2>Educación</h2>
+  <div class="hoja">
+    <p><b>Universidad de Palermo</b></p>
+    <p>Diseño Gráfico, 2026</p>
+    <p><b>Colegio Cardenal Copello</b></p>
+    <p>2018 a 2023. Bachiller con orientación en Ciencias Sociales y Humanísticas.</p>
+    <p>Idiomas: español nativo, inglés avanzado (B2).</p>
+  </div>
+</section>
+
+<section id="proyectos">
+  <span class="num">(03)</span>
+  <h2>Proyectos</h2>
+  <p class="intro">Los trabajos que voy sumando mientras estudio. Tocá una pieza para verla en grande.</p>
+  <div class="grid">
+    <article class="card">
+      <button class="zoom" type="button" aria-label="Ver «Afiche de Deadpool en tonos rojos con tipografía grande» en grande"><img src="images/afiche-publicitario.jpg" width="700" height="1038" alt="Afiche de Deadpool en tonos rojos con tipografía grande"></button>
+      <h3>Afiche publicitario</h3>
+    </article>
+    <article class="card">
+      <button class="zoom" type="button" aria-label="Ver «Post de cumpleaños Happy Jaehee Day con fondo verde de lunares» en grande"><img src="images/post-instagram.jpg" width="700" height="875" alt="Post de cumpleaños Happy Jaehee Day con fondo verde de lunares"></button>
+      <h3>Post para Instagram</h3>
+    </article>
+    <article class="card">
+      <button class="zoom" type="button" aria-label="Ver «Tarjeta de agradecimiento rosa con foto en marco ondulado» en grande"><img src="images/tarjeta-agradecimiento.jpg" width="736" height="435" alt="Tarjeta de agradecimiento rosa con foto en marco ondulado"></button>
+      <h3>Tarjeta de agradecimiento</h3>
+    </article>
+    <article class="card">
+      <button class="zoom" type="button" aria-label="Ver «Plantilla de checklist de photocards con locket de corazón» en grande"><img src="images/plantilla-historias.jpg" width="640" height="1138" alt="Plantilla de checklist de photocards con locket de corazón"></button>
+      <h3>Plantilla para historias</h3>
+    </article>
+  </div>
+</section>
+
+<section id="herramientas">
+  <span class="num">(04)</span>
+  <h2>Herramientas</h2>
+  <p class="intro">Lo que uso para darle forma a las ideas, de la gráfica a las presentaciones.</p>
+  <div class="tools"><div class="tool"><span>Ai</span><small>Illustrator, avanzado</small></div><div class="tool"><span>Ps</span><small>Photoshop, avanzado</small></div><div class="tool"><span>Ae</span><small>After Effects, inicial</small></div><div class="tool"><span>Wd</span><small>Word, avanzado</small></div><div class="tool"><span>Pp</span><small>PowerPoint, avanzado</small></div><div class="tool"><span>Xl</span><small>Excel, avanzado</small></div><div class="tool"><span>Cv</span><small>Canva</small></div></div>
+</section>
+
+<section id="contacto">
+  <span class="num">(05)</span>
+  <h2>Contacto</h2>
+  <p class="intro">Si hay un lugar para mí en tu equipo, escribime y lo charlamos.</p>
+  <div class="cred">
+    <header>Credencial ★</header>
+    <div class="cuerpo">
+      <dl>
+        <div><dt>Nombre: </dt><dd>Miranda Sánchez</dd></div>
+        <div><dt>Área: </dt><dd>Diseño gráfico</dd></div>
+        <div><dt>Lugar: </dt><dd>Villa Devoto, CABA</dd></div>
+        <div><dt>Tel: </dt><dd>+54 9 11 7083-3332</dd></div>
+      </dl>
+      <div class="foto"><img src="images/foto-miranda.jpg" alt="Foto de Miranda"></div>
+    </div>
+  </div>
+  <a class="mail" href="mailto:mirandaasanchezz19@gmail.com">mirandaasanchezz19@gmail.com</a>
+  <div class="acciones"><a class="btn" href="mailto:mirandaasanchezz19@gmail.com">Escribime</a><button class="btn alt" type="button" id="copiar">Copiar mail</button><span id="estado" role="status"></span></div>
+</section>
+
+<footer>archivo de Miranda Sánchez, 2026</footer>
+</main>
+<dialog id="lb" aria-label="Vista ampliada">
+  <div class="lb-box">
+    <button class="lb-x" type="button" id="lbx" aria-label="Cerrar">✕</button>
+    <img id="lbimg" src="" alt="">
+    <p id="lbcap"></p>
+  </div>
+</dialog>
+<a class="top" id="top-btn" href="#top" aria-label="Volver arriba">↑</a>
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  var links=[].slice.call(document.querySelectorAll('.nav a.pill'));
+  var secs=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1));}).filter(Boolean);
+  function activar(id){links.forEach(function(l){ if(l.getAttribute('href')==='#'+id){l.setAttribute('aria-current','true');}else{l.removeAttribute('aria-current');} });}
+  var topBtn=document.getElementById('top-btn');
+  function onScroll(){
+    topBtn.classList.toggle('show',window.scrollY>600);
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){activar(secs[secs.length-1].id);}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  secs.forEach(function(sec){sec.classList.add('rv');});
+  if('IntersectionObserver' in window){
+    var nav=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){activar(e.target.id);}});},{rootMargin:'-35% 0px -60% 0px'});
+    secs.forEach(function(sec){nav.observe(sec);});
+    var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target);}});},{threshold:.1});
+    secs.forEach(function(sec){rv.observe(sec);});
+  }else{secs.forEach(function(sec){sec.classList.add('in');});}
+
+  var tema=document.getElementById('tema');
+  function esOscuro(){return root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;}
+  function etiqueta(){tema.textContent=esOscuro()?'☀ Modo claro':'☾ Modo oscuro';}
+  tema.addEventListener('click',function(){root.setAttribute('data-theme',esOscuro()?'light':'dark');etiqueta();});
+  etiqueta();
+
+  var dlg=document.getElementById('lb'),img=document.getElementById('lbimg'),cap=document.getElementById('lbcap');
+  [].forEach.call(document.querySelectorAll('.zoom'),function(b){
+    b.addEventListener('click',function(){
+      var i=b.querySelector('img'); img.src=i.src; img.alt=i.alt;
+      cap.textContent=b.closest('.card').querySelector('h3').textContent;
+      if(dlg.showModal){dlg.showModal();}else{dlg.setAttribute('open','');}
+    });
+  });
+  document.getElementById('lbx').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg){dlg.close();}});
+
+  var copiar=document.getElementById('copiar'),estado=document.getElementById('estado'),mail='mirandaasanchezz19@gmail.com';
+  function listo(ok){estado.textContent=ok?'¡Copiado!':'No se pudo copiar, seleccionalo a mano';setTimeout(function(){estado.textContent='';},2500);}
+  copiar.addEventListener('click',function(){
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(mail).then(function(){listo(true);},function(){listo(false);});return;}
+      var t=document.createElement('textarea');t.value=mail;document.body.appendChild(t);t.select();var ok=document.execCommand('copy');document.body.removeChild(t);listo(ok);
+    }catch(err){listo(false);}
+  });
+})();
+</script>
+</body>
+</html>
